@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vineesha's Portfolio</title>
+
+<!-- LIBS -->
+<link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.2/css/all.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* GLOBAL */
+html, body {
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 300;
+    background:#1b2a26;
+    color:#fff;
+    scroll-behavior:smooth;
+}
+
+/* NAVIGATION */
+.top-nav {
+    position:fixed;
+    top:0;
+    width:100%;
+    background:#1b2a26;
+    z-index:1000;
+}
+.top-nav ul {
+    list-style:none;
+    display:flex;
+    justify-content:center;
+    padding:12px 0;
+}
+.top-nav li {
+    margin:0 20px;
+}
+.top-nav a {
+    color:#fff;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+/* HEADER */
+header {
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+.landing-text h1 {
+    font-size: 4rem;
+}
+
+.landing-text h1:last-of-type {
+    font-size: 2.5rem;
+}
+.section-heading h1 {
+    font-size: 2.5rem;
+}
+
+.landing-text h6 {
+    font-size:1.4rem;
+    color:#ccc;
+}
+
+/* ABOUT */
+.about {
+    padding:100px 20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:40px;
+}
+.about img {
+    width:220px;
+    border-radius:50%;
+}
+.about h1 {
+    margin-bottom:15px;
+}
+
+/* EXPERIENCES */
+.experiences {
+    padding:100px 20px;
+    background:#1b2a26;
+}
+.section-heading {
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.section-heading h1 {
+    font-size: 2.5rem;
+}
+.timeline ul {
+    list-style:none;
+    max-width:800px;
+    margin:auto;
+}
+.timeline li {
+    margin-bottom:40px;
+    padding-left:20px;
+    border-left:2px solid #ff6600;
+}
+.timeline h1 {
+    font-size:1.5rem;
+}
+.timeline p {
+    color:#ddd;
+}
+
+/* PROJETS SCROLL */
+.projets-scroll {
+    height:100vh;
+    overflow-y:scroll;
+    scroll-snap-type:y mandatory;
+}
+.projets-slide {
+    scroll-snap-align:start;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+
+/* VIDEO PROJET 1 */
+.video-projet {
+    width:350px;
+    height:450px;
+    border-radius:12px;
+    object-fit:cover;
+    margin-bottom:15px;
+    background:#e74c3c;
+}
+
+/* PLACEHOLDER PROJETS SIMPLES */
+.placeholder {
+    width:350px;
+    height:450px;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+    margin-bottom:15px;
+}
+
+/* PROJET 2 : 4 PHOTOS HORIZONTALES */
+.photos-ligne {
+    width:350px;
+    height:450px;
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:6px;
+    margin-bottom:15px;
+}
+
+.photos-ligne img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:8px;
+}
+
+/* BOUTON */
+.projets-slide a {
+    margin-top:10px;
+    padding:8px 18px;
+    background:#ff6600;
+    color:#fff;
+    text-decoration:none;
+    border-radius:4px;
+}
+
+/* COULEURS AUTRES PROJETS */
+#p3 .placeholder { background:#2ecc71; }
+#p4 .placeholder { background:#9b59b6; }
+#p5 .placeholder { background:#f1c40f; color:#000; }
+#p6 .placeholder { background:#e67e22; }
+#p7 .placeholder { background:#1abc9c; }
+#p8 .placeholder { background:#34495e; }
+
+/* FOOTER */
+footer {
+    padding:20px;
+    text-align:center;
+    color:#aaa;
+}
+
+/* LIGHTBOX PROJET 2 */
+#lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+#lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav class="top-nav">
+    <ul>
+        <li><a href="#home">Accueil</a></li>
+        <li><a href="#experiences">Compétences</a></li>
+        <li><a href="#projets">Projets</a></li>
+    </ul>
+</nav>
+
+<!-- HEADER -->
+<header id="home">
+    <div class="landing-text">
+        <h1>Vineesha Sabnani</h1>
+        <h1><span class="accent">Portfolio</span></h1>
+
+    </div>
+</header>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <div class="about-container" align="center">
+
+        <div class="section-heading">
+            <h1><span class="accent">À propos</span></h1>
+        </div>
+
+        <div style="max-width:1700px;">
+            <p>
+                Étudiante en Master 1 Arts Numériques, je développe une pratique du design graphique et des interfaces à la croisée du print et du digital. Mon travail s’appuie sur le dessin comme point de départ, que je prolonge à travers le branding, l’UX/UI et la modélisation 3D. Au fil de mes projets académiques, professionnels et personnels, j’ai acquis une méthode de travail structurée et réfléchie, attentive à la cohérence visuelle, à la lisibilité et à l’usage. Mon mémoire de recherche, consacré à l’impact des outils numériques sur l’animation traditionnelle à travers l’étude du studio Ghibli, nourrit ma pratique en reliant approche technique, sensibilité visuelle et narration.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- EXPERIENCES -->
+<section class="experiences" id="experiences">
+    <div class="section-heading">
+        <h1><span class="accent">Compétences</span></h1>
+    </div>
+    <div class="timeline">
+        <ul>
+            <li data-aos="fade-up">
+                <h1>Branding & identité visuelle</h1> 
+                <p></p>
+            </li>
+            <li data-aos="fade-up">
+                <h1>Design graphique (print & digital) </h1>
+                <p>Illustrator, Photoshop, InDesign</p>
+            </li>
+            <li data-aos="fade-up">
+                <h1>Modélisation 3D</h1>
+                <p>Blender</p>
+            </li>
+            <li data-aos="fade-up">
+                <h1>UX/UI Design</h1>
+                <p>Figma</p>
+            </li>
+            <li data-aos="fade-up">
+                <h1>Développement web</h1>
+                <p>VS Code</p>
+            </li>
+            <li data-aos="fade-up">
+                <h1>Environnements visuels interactifs et immersifs</h1>
+                <p>Unity</p>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<!-- TITRE -->
+<div class="section-heading" id="projets">
+    <h1><span class="accent">Projets</span></h1>
+</div>
+
+<!-- CONTENU -->
+<section>
+    <div class="projets-scroll">
+
+<!-- PROJET 1 : VIDEO -->
+<div class="projets-slide" id="p1">
+    <video class="video-projet" autoplay muted loop playsinline controls preload="metadata">
+        <source src="videos/ghi.mp4" type="video/mp4">
+        Votre navigateur ne supporte pas la vidéo.
+    </video>
+<br>
+</br>
+    <h2>Environnement 3D</h2>
+     <br>
+</br>
+
+    <p>
+The Changing Valley s’inspire du film Mon voisin Totoro et plus largement de l’esthétique des paysages du studio Ghibli, caractérisés par une attention portée au calme, à la nature et au rythme contemplatif. Le projet prend la forme de paysages explorables, conçus comme une réinterprétation personnelle de ces références, nourrie par ma pratique du dessin de paysage et par des influences issues du jeu vidéo et de la photographie. Entre dessin, modélisation 3D et interaction, il propose une expérience contemplative et immersive, centrée sur l’exploration et la perception de l’espace.    </p>
+
+    
+    
+</div>
+
+
+<style>
+.video-projet {
+    width: 100%;         /* prend toute la largeur du conteneur */
+    max-width: 800px;    /* largeur max sur grand écran */
+    height: auto;        /* garde les proportions réelles */
+    border-radius: 12px;
+    display: block;
+    margin: 0 auto 15px auto; /* centre la vidéo et ajoute un margin */
+    background: #000;    /* fond noir pendant le chargement */
+    object-fit: contain; /* pas d'étirement forcé */
+}
+
+.projets-slide {
+    text-align: center;
+    padding: 20px;
+}
+
+.projets-slide h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: #c65d2e;
+}
+
+.projets-slide a {
+    display: inline-block;
+    padding: 8px 18px;
+    background: #ff6600;
+    color: #fff;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 300px;
+}
+.projets-slide a:hover {
+    text-decoration: underline;
+}
+</style>
+
+
+
+        <!-- PROJET 2 : 4 PHOTOS HORIZONTALES -->
+        <div class="projets-slide" id="p2">
+
+    <style>
+        .accent {
+    color: #c65d2e;
+}
+
+        .image-card {
+            position: relative;
+            width: 100%;
+            cursor: pointer;
+            overflow: hidden;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.4s ease;
+        }
+
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: 0.4s ease;
+            font-size: 28px;
+            color: white;
+        }
+
+        .image-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .image-card:hover .overlay {
+            opacity: 1;
+        }
+
+        .image-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+        }
+    </style>
+
+    <div class="photos-ligne">
+
+        <div class="image-card" onclick="openImage('images/projet2.1.png')">
+            <img src="images/projet2.1.png" alt="">
+            <div class="overlay">
+                <i class="fas fa-search"></i>
+            </div>
+        </div>
+
+        <div class="image-card" onclick="openImage('images/projet2.2.png')">
+            <img src="images/projet2.2.png" alt="">
+            <div class="overlay">
+                <i class="fas fa-search"></i>
+            </div>
+        </div>
+
+        <div class="image-card" onclick="openImage('images/projet2.3.jpg')">
+            <img src="images/projet2.3.jpg" alt="">
+            <div class="overlay">
+                <i class="fas fa-search"></i>
+            </div>
+        </div>
+
+        <div class="image-card" onclick="openImage('images/projet2.4.jpg')">
+            <img src="images/projet2.4.jpg" alt="">
+            <div class="overlay">
+                <i class="fas fa-search"></i>
+            </div>
+        </div>
+
+    </div>
+<br>
+</br>
+    <h2>Signalétique événementielle (JPO)</h2>
+    <br></br>
+
+    <p>
+Ce projet collectif, réalisé dans le cadre des Journées Portes Ouvertes de l’EESAB, consistait à concevoir la signalétique de l’école (panneaux, dépliants et badges). J’y ai développé une approche fondée sur le mouvement et la modularité, en imaginant une signalétique pensée comme un dispositif évolutif et ludique, inspiré des jeux de cartes. Cette intention s’est traduite par des bandes suspendues favorisant interaction et circulation. 
+
+</div>
+
+
+        <!-- AUTRES PROJETS PLACEHOLDER -->
+        <div class="projets-slide" id="p3" style="
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+">
+
+    <style>
+        .image-card {
+            position: relative;
+            width: 100%;
+            cursor: pointer;
+            overflow: hidden;
+            border-radius: 22px;
+            transition: 0.3s;
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.4s ease;
+        }
+
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: 0.4s ease;
+            font-size: 28px;
+            color: white;
+        }
+
+        .image-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .image-card:hover .overlay {
+            opacity: 1;
+        }
+
+        .image-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+        }
+    </style>
+
+    <div class="photos-ligne" style="
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        max-width: 350px;
+        width: 100%;
+        margin-bottom: 25px;
+    ">
+
+        <div class="image-card" onclick="openImage('images/projet3.png')" style="max-width:160px; height:420px;">
+            <img src="images/projet3.png" alt="">
+            <div class="overlay">
+                <i class="fas fa-search"></i>
+            </div>
+        </div>
+
+        <div class="image-card" onclick="openImage('images/projet3.2.png')" style="max-width:160px; height:420px;">
+            <img src="images/projet3.2.png" alt="">
+            <div class="overlay">
+                <i class="fas fa-search"></i>
+            </div>
+        </div>
+
+    </div>
+
+    <h2>Modélisation 3D</h2>
+    <br></br>
+
+    <p>
+Ces modélisations, réalisées sur Blender, ont été produites dans le cadre d’une commande pour un jeu. 
+    </p>
+
+</div>
+
+
+
+
+        <div class="projets-slide" id="p4">
+    <video class="video-projet" autoplay muted loop playsinline controls preload="metadata">
+        <source src="videos/RVi.mp4" type="video/mp4">
+        Votre navigateur ne supporte pas la vidéo.
+    </video>
+    <br>
+</br>
+    <h2>Projet de jeu en réalité virtuelle (projet en cours)</h2>
+     <br>
+</br>
+
+    <p>
+Cette vidéo présente les premières modélisations de l’espace et le parcours du joueur. Celui-ci commence face à un piano géant dans lequel il doit entrer, arrivant directement au premier niveau, à l’intérieur de l’instrument, un espace traversé de câbles et de mécanismes. En avançant jusqu’au fond de la pièce, il peut interagir avec le piano et en jouer. Il emprunte ensuite un escalier qui le mène à une seconde salle, située à l’étage supérieur, où des touches de piano flottent autour de lui, transformant l’exploration en une expérience immersive mêlant espace et son.</div>
+
+        <div class="projets-slide" id="p5">
+
+    <div style="width:800px; max-width:90%; aspect-ratio:2048/1017;">
+        <img src="images/projet5.png"
+             alt="Projet Animation"
+             style="width:100%; height:100%; object-fit:cover; border-radius:20px;">
+             
+    </div>
+<br>
+</br>
+    <h2>Site web </h2>
+    <a href="https://vinisabnani-sudo.github.io/Keana-One-Presentation/" target="_blank">Voir le site</a>
+    <br>
+</br>
+    <p>
+Ce site web présente la typographie Keania One, conçue par la designer Julia Petratta, une police stencil inspirée des lettres peintes à la main au Kenya. Le projet met en avant ses caractéristiques graphiques à travers différentes expérimentations visuelles et interactives. Le site a été développé en HTML, CSS et JavaScript, avec l’utilisation de jQuery et Bootstrap pour les interactions.    </p>
+    
+</div>
+
+        <div class="projets-slide" id="p6" style="text-align:center;">
+    <img src="images/projet6.jpg"
+         alt="Projet Animation"
+         class="image-projet"
+         style="
+            width: 100%;
+            max-width: 350px;
+            height: auto;
+            border-radius: 20px;
+            display: block;
+            margin: 0 auto;
+         ">
+         <br>
+        </br>
+
+         <h2>Création d'affiche</h2>
+     <br>
+</br>
+
+    <p>
+Cette affiche a été réalisée dans le cadre de la promotion du programme Erasmus de l’école. Le projet s’appuie sur l’univers du voyage, des billets d’avion et de la signalétique aéroportuaire, utilisés comme base de réflexion graphique. Initialement pensée dans une approche sobre et institutionnelle, la composition a évolué vers une proposition plus dynamique grâce à l’intégration de hashtags et de jeux typographiques, renforçant la lisibilité et le mouvement.
+
+    </p>
+
+    
+</div>
+
+
+
+        <div class="projets-slide" id="p7" style="
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+">
+
+    <style>
+        .image-card {
+            position: relative;
+            width: 100%;
+            cursor: pointer;
+            overflow: hidden;
+            border-radius: 22px;
+            transition: 0.3s;
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.4s ease;
+        }
+
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: 0.4s ease;
+            font-size: 28px;
+            color: white;
+        }
+
+        .image-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .image-card:hover .overlay {
+            opacity: 1;
+        }
+
+        .image-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+        }
+    </style>
+
+    <div class="photos-ligne" style="
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        max-width: 350px;
+        width: 100%;
+        margin-bottom: 25px;
+    ">
+
+        <div class="image-card" onclick="openImage('images/projet7.png')" style="max-width:160px; height:420px;">
+            <img src="images/projet7.png" alt="">
+            <div class="overlay">
+                <i class="fas fa-search"></i>
+            </div>
+        </div>
+
+        <div class="image-card" onclick="openImage('images/projet77.png')" style="max-width:160px; height:420px;">
+            <img src="images/projet77.png" alt="">
+            <div class="overlay">
+                <i class="fas fa-search"></i>
+            </div>
+        </div>
+
+    </div>
+
+    <h2>Création d’identité visuelle — A+ Express Organes</h2>
+    <br></br>
+
+    <p>
+       Lors de mon stage de troisième année de licence, j’ai conçu l’identité visuelle de l’entreprise A+ Express Organes, spécialisée dans le secteur de la santé. Le travail a compris la création du logo, la définition des principes graphiques (palette chromatique, typographies et déclinaisons) ainsi que leur application sur différents supports de communication. Le projet visait à construire une identité claire et lisible, en accord avec les codes du domaine médical, tout en affirmant une image moderne et professionnelle de l’entreprise.
+    </p>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>&copy; Portfolio – Vineesha SABNANI</p>
+</footer>
+
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script>
+AOS.init();
+</script>
+
+<!-- LIGHTBOX IMAGE -->
+<div id="lightbox" onclick="closeImage()">
+    <img id="lightbox-img">
+</div>
+
+<script>
+function openImage(src) {
+    document.getElementById("lightbox").style.display = "flex";
+    document.getElementById("lightbox-img").src = src;
+}
+
+function closeImage() {
+    document.getElementById("lightbox").style.display = "none";
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
